@@ -1,6 +1,7 @@
 <script>
 import { useVuelidate } from '@vuelidate/core';
-import { required, url, minLength } from '@vuelidate/validators';
+import { required, minLength } from '@vuelidate/validators';
+import { shouldBeUrl } from 'shared/helpers/Validators';
 import wootConstants from 'dashboard/constants/globals';
 import { getI18nKey } from 'dashboard/routes/dashboard/settings/helper/settingsHelper';
 import { copyTextToClipboard } from 'shared/helpers/clipboard';
@@ -49,7 +50,7 @@ export default {
     url: {
       required,
       minLength: minLength(7),
-      url,
+      url: shouldBeUrl,
     },
     subscriptions: {
       required,

@@ -21,6 +21,9 @@ services:
     entrypoint: docker/entrypoints/rails.sh
     command: ['bundle', 'exec', 'rails', 's', '-p', '3000', '-b', '0.0.0.0']
     restart: always
+    networks:
+      - default
+      - agentflows_shared
 
   sidekiq:
     <<: *base
@@ -33,6 +36,9 @@ services:
       - INSTALLATION_ENV=docker
     command: ['bundle', 'exec', 'sidekiq', '-C', 'config/sidekiq.yml']
     restart: always
+    networks:
+      - default
+      - agentflows_shared
 
   postgres:
     image: pgvector/pgvector:pg16
@@ -61,3 +67,7 @@ volumes:
   storage_data:
   postgres_data:
   redis_data:
+
+networks:
+  agentflows_shared:
+    external: true

@@ -42,6 +42,9 @@ services:
       - RAILS_ENV=development
     entrypoint: docker/entrypoints/rails.sh
     command: ["bundle", "exec", "rails", "s", "-p", "3000", "-b", "0.0.0.0"]
+    networks:
+      - default
+      - agentflows_shared
 
   sidekiq:
     <<: *base
@@ -59,6 +62,9 @@ services:
     environment:
       - NODE_ENV=development
       - RAILS_ENV=development
+    networks:
+      - default
+      - agentflows_shared
     command: ["bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml"]
 
   vite:
@@ -119,3 +125,7 @@ volumes:
   node_modules:
   cache:
   bundle:
+
+networks:
+  agentflows_shared:
+    external: true
